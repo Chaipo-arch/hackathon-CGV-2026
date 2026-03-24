@@ -22,8 +22,10 @@ services:
       - db
     environment:
       DATABASE_URL: postgresql://user:password@db:5432/app_db
-    ports:
-      - "8000:8000"
+    volumes: 
+      - ./backend-fastapi:/app
+    networks:
+      - network
 
   frontend:
     build: ./docker/frontend
@@ -46,10 +48,14 @@ services:
       - "80:80"
     volumes:
       - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf
-
+    networks:
+      - network
+      
 volumes:
   postgres_data:
-
+networks:
+  network:
+    driver: bridge
 
 
 
