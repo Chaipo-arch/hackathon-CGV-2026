@@ -1,0 +1,22 @@
+# Environnement Virtuel
+venv/
+.venv/
+env/
+ENV/
+
+# Variables d'environnement (SÉCURITÉ)
+.env
+.env.local
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
