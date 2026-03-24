@@ -1,5 +1,10 @@
-fastapi
-uvicorn
-psycopg2-binary
-sqlalchemy
+# Serveur & Framework
+fastapi[all]==0.110.0
+uvicorn==0.27.1
 
+# Base de Données & ORM
+sqlmodel==0.0.16
+psycopg2-binary==2.9.9
+
+# Configuration & Utilitaires
+python-dotenv==1.0.1
