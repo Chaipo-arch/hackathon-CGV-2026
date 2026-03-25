@@ -23,7 +23,7 @@ services:
     environment:
       DATABASE_URL: ${db_url}
     volumes: 
-      - ./backend-fastapi:/app
+      - ./backend-fastapi/app:/app
     networks:
       - network
 
