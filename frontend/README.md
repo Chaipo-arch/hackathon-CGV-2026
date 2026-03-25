@@ -14,6 +14,104 @@ A modern, production-ready template for building full-stack React applications u
 - 🎉 TailwindCSS for styling
 - 📖 [React Router docs](https://reactrouter.com/)
 
+# Architecture
+
+```
+hackathon
+├─ backend-fastapi
+│  ├─ main.py
+│  └─ requirements.txt
+├─ docker
+│  ├─ frontend
+│  │  └─ Dockerfile
+│  ├─ nginx
+│  │  └─ nginx.conf
+│  └─ python
+│     ├─ Dockerfile
+│     └─ requirements.txt
+├─ docker-compose.yml
+├─ extension
+│  ├─ background.js
+│  ├─ content.js
+│  ├─ icons
+│  │  ├─ favicon.ico
+│  │  ├─ icon128.png
+│  │  ├─ icon16.png
+│  │  ├─ icon32.png
+│  │  └─ icon48.png
+│  ├─ manifest.json
+│  ├─ mockData.js
+│  ├─ popup.css
+│  ├─ popup.html
+│  └─ popup.js
+├─ frontend
+│  ├─ .dockerignore
+│  ├─ .react-router
+│  │  └─ types
+│  │     ├─ +future.ts
+│  │     ├─ +routes.ts
+│  │     ├─ +server-build.d.ts
+│  │     └─ app
+│  │        ├─ +types
+│  │        │  └─ root.ts
+│  │        └─ routes
+│  │           └─ +types
+│  │              ├─ Compare.ts
+│  │              ├─ Dashboard.ts
+│  │              ├─ home.ts
+│  │              └─ SiteDetail.ts
+│  ├─ app
+│  │  ├─ app.css
+│  │  ├─ assets
+│  │  │  ├─ icon128.png
+│  │  │  └─ icon16.png
+│  │  ├─ components
+│  │  │  ├─ Breadcrumb.jsx
+│  │  │  ├─ Footer.jsx
+│  │  │  ├─ Header.jsx
+│  │  │  ├─ Layout.jsx
+│  │  │  └─ Navbar.jsx
+│  │  ├─ data
+│  │  │  └─ mockData.js
+│  │  ├─ root.tsx
+│  │  ├─ routes
+│  │  │  ├─ Compare.jsx
+│  │  │  ├─ Dashboard.jsx
+│  │  │  ├─ home.tsx
+│  │  │  └─ SiteDetail.jsx
+│  │  ├─ routes.ts
+│  │  ├─ services
+│  │  │  └─ api.js
+│  │  └─ welcome
+│  │     ├─ logo-dark.svg
+│  │     ├─ logo-light.svg
+│  │     └─ welcome.tsx
+│  ├─ build
+│  │  ├─ client
+│  │  │  ├─ assets
+│  │  │  │  ├─ chunk-UVKPFVEO-BwactrwG.js
+│  │  │  │  ├─ entry.client-qDkKCGQ3.js
+│  │  │  │  ├─ home-D4L3F3r3.js
+│  │  │  │  ├─ logo-dark-BkaVeYbq.svg
+│  │  │  │  ├─ logo-light-DjWqHNIw.svg
+│  │  │  │  ├─ manifest-77effb02.js
+│  │  │  │  ├─ root-Bdcqlaiy.css
+│  │  │  │  └─ root-D7Q_xZGq.js
+│  │  │  └─ favicon.ico
+│  │  └─ server
+│  │     └─ index.js
+│  ├─ package-lock.json
+│  ├─ package.json
+│  ├─ public
+│  │  └─ favicon.ico
+│  ├─ react-router.config.ts
+│  ├─ README.md
+│  ├─ tsconfig.json
+│  └─ vite.config.ts
+└─ README.md
+
+```
+
 ## Getting Started
 
 ### Installation
