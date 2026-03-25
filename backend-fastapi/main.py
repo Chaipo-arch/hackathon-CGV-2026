@@ -1,6 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 import time
+from database import create_db_and_tables
 
 app = FastAPI(
     title="ScanSafe API",
@@ -30,3 +31,7 @@ async def add_process_time_header(request: Request, call_next):
 @app.get("/health")
 async def health_check():
     return {"status": "ok", "timestamp": time.time()}
+
+@app.on_event("startup")
+def on_startup():
+    create_db_and_tables()
