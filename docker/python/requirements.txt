@@ -8,3 +8,9 @@ psycopg2-binary==2.9.9
 
 # Configuration & Utilitaires
 python-dotenv==1.0.1
+
+langchain-anthropic 
+
+langchain-core
+
+pydantic
