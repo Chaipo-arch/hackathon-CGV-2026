@@ -807,6 +807,39 @@ select.input option {
   }
 }
 
+@media (max-width: 480px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .compare-table {
+    font-size: 12px;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 9px 10px;
+  }
+
+  .btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .site-card {
+    padding: 16px;
+  }
+}
+
+/* ── COMPARE responsive ── */
+.compare-desktop {
+  display: block;
+}
+
+.compare-mobile {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .container {
     padding: 0 16px;
@@ -852,7 +885,7 @@ select.input option {
 
   .footer-branding {
     order: 2;
-    margin-top: 16px; /* ← uniquement entre la légende et le copyright */
+    margin-top: 16px;
   }
 
   .footer-legend {
@@ -885,38 +918,4 @@ select.input option {
     min-width: unset !important;
     position: static !important;
   }
-
-}
-
-@media (max-width: 480px) {
-  .container {
-    padding: 0 12px;
-  }
-
-  .compare-table {
-    font-size: 12px;
-  }
-
-  .compare-table th,
-  .compare-table td {
-    padding: 9px 10px;
-  }
-
-  .btn {
-    padding: 8px 14px;
-    font-size: 13px;
-  }
-
-  .site-card {
-    padding: 16px;
-  }
-}
-
-/* ── COMPARE responsive ── */
-.compare-desktop {
-  display: block;
-}
-
-.compare-mobile {
-  display: none;
 }
