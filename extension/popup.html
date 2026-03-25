@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CGV Guard</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="logo-icon">
+        <img src="icons/icon48.png" alt="CGV Guard" />
+      </div>
+      <span class="logo-text">CGV Guard</span>
+    </div>
+    <div class="score-badge" id="scoreBadge">
+      <span class="score-dot" id="scoreDot"></span>
+      <span class="score-value" id="scoreValue">--/100</span>
+    </div>
+  </header>
+
+  <!-- SITE INFO -->
+  <div class="site-info">
+    <div class="site-domain" id="siteDomain">Chargement...</div>
+    <div class="site-date" id="siteDate">Dernière analyse : --</div>
+  </div>
+
+  <!-- ÉTAT : DÉTECTION EN COURS -->
+  <div class="state-container" id="stateDetecting">
+    <div class="detecting-animation">
+      <div class="pulse-ring"></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </div>
+    <p>Détection des CGV en cours...</p>
+  </div>
+
+  <!-- ÉTAT : PAS DE CGV -->
+  <div class="state-container hidden" id="stateNoCGV">
+    <svg class="state-icon neutral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <p>Aucune CGV détectée sur cette page.</p>
+  </div>
+
+  <!-- LISTE DES CLAUSES -->
+  <div class="clauses-container hidden" id="clausesContainer">
+    <div class="clauses-list" id="clausesList"></div>
+  </div>
+
+  <!-- FOOTER ACTIONS -->
+  <div class="footer-actions">
+    <button class="btn-analyze" id="btnAnalyze">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      Analyser cette page
+    </button>
+
+    <a class="link-history" id="linkHistory" href="#" target="_blank">
+      Voir l'historique complet →
+    </a>
+
+    <a class="link-dashboard" href="http://localhost:5173/dashboard" target="_blank">
+      Ouvrir le Dashboard →
+    </a>
+
+    <!-- TOGGLE URL / UPLOAD -->
+    <div class="mode-toggle">
+      <span class="mode-label" id="modeLabelUrl">URL</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="modeToggle" />
+        <span class="toggle-slider"></span>
+      </label>
+      <span class="mode-label" id="modeLabelUpload">Upload fichier</span>
+    </div>
+
+    <!-- ZONE UPLOAD (cachée par défaut) -->
+    <div class="upload-zone hidden" id="uploadZone">
+      <label for="fileInput" class="upload-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        Glissez un fichier ou cliquez
+      </label>
+      <input type="file" id="fileInput" accept=".txt,.pdf" class="hidden" />
+      <p class="upload-hint">Formats acceptés : .txt, .pdf</p>
+    </div>
+
+    <!-- ZONE URL (visible par défaut) -->
+    <div class="url-zone" id="urlZone">
+      <div class="url-input-row">
+        <input type="url" id="urlInput" placeholder="https://exemple.fr/cgv" />
+        <button class="btn-url-analyze" id="btnUrlAnalyze">→</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="mockData.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
