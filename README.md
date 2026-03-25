@@ -29,7 +29,9 @@ hackathon
 |   ├─── nginx # config nginx
 |   └─── python # image backend
 ├─── Extension # Projet extension chrome
-└─── frontend # Projet Frontend / Dashboard
+├─── frontend # Projet Frontend / Dashboard
+├─── docker-compose.yml # fichier compose
+└─── .env # variable d'environnement docker 
 ```
 ### ▶️ Démarrage du projet
 
