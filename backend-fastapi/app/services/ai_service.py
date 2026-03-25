@@ -2,21 +2,22 @@ import os
 from langchain_anthropic import ChatAnthropic
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import JsonOutputParser
+from dotenv import load_dotenv
+import re
+import json
 
 # Import de nos schémas
-from schemas import AnalysisResponse
+from models.analyse_response import AnalyseResponse
 
-# On récupère la clé depuis l'environnement (A METTRE DANS UN .ENV)
-# os.environ["ANTHROPIC_API_KEY"] = "ta_cle_api_ici"
+load_dotenv()
+print(f"DEBUG: Ma clé commence par : {os.getenv('ANTHROPIC_API_KEY')[:10] if os.getenv('ANTHROPIC_API_KEY') else 'INTROUVABLE'}")
 
-# 1. Initialisation du modèle
 llm = ChatAnthropic(
-    model="claude-3-haiku-20240307", 
+    model="claude-sonnet-4-6", 
     temperature=0.1,
     max_tokens=4096
 )
 
-# 2. Le Prompt Système complet
 SYSTEM_PROMPT = """
 # ROLE
 Legal expert specialized in Terms of Service (ToS) analysis and personal data protection.
@@ -90,23 +91,41 @@ ALWAYS return valid JSON with this EXACT structure:
 - Minimum 3 clauses extracted
 - Output ALWAYS in French
 - If invalid or too short text: score=50, rating=orange, 1 explanatory clause
+- Return ONLY the JSON object.
+- DO NOT include any introductory or explanatory text.
+- DO NOT include conversational filler.
+- Your response must start with '{{' and end with '}}'.
 """
 
-# 3. Création de la chaîne
-parser = JsonOutputParser(pydantic_object=AnalysisResponse)
+parser = JsonOutputParser(pydantic_object=AnalyseResponse)
+
 prompt_template = ChatPromptTemplate.from_messages([
     ("system", SYSTEM_PROMPT),
     ("user", "TEXTE DES CGV À ANALYSER :\n\n{text}")
 ])
-analysis_chain = prompt_template | llm | parser
 
-# 4. La fonction exposée au reste de l'application
-def run_cgv_analysis(text: str, site_url: str) -> dict:
+
+def perform_analysis(text: str, site_name: str) -> AnalyseResponse:
     """
-    Fonction métier qui encapsule l'appel au LLM.
-    Retourne un dictionnaire validé correspondant à AnalysisResponse.
+    Analyse le texte et retourne un objet AnalysisResponse validé.
     """
-    return analysis_chain.invoke({
-        "site_name": site_url,
+    # 1. Invocation du LLM
+    chain = prompt_template | llm
+    raw_output = chain.invoke({
+        "site_name": site_name,
         "text": text
     })
+    
+    content = raw_output.content
+    
+    # 2. Extraction du JSON via Regex (ton "hack" de sécurité)
+    match = re.search(r'(\{.*\})', content, re.DOTALL)
+    if not match:
+        raise ValueError(f"Le LLM n'a pas renvoyé de JSON valide. Réponse : {content}")
+    
+    json_data = json.loads(match.group(1))
+    
+    # 3. VALIDATION ET CONVERSION
+    # Ici, on transforme le dictionnaire en objet AnalysisResponse.
+    # Si des champs manquent, Pydantic lèvera une erreur ici.
+    return AnalyseResponse(**json_data)
