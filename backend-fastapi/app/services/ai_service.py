@@ -10,7 +10,6 @@ import json
 from models.analyse_response import AnalyseResponse
 
 load_dotenv()
-print(f"DEBUG: Ma clé commence par : {os.getenv('ANTHROPIC_API_KEY')[:10] if os.getenv('ANTHROPIC_API_KEY') else 'INTROUVABLE'}")
 
 llm = ChatAnthropic(
     model="claude-sonnet-4-6", 

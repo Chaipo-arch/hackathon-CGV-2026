@@ -6,9 +6,11 @@ if TYPE_CHECKING:
     from .analyse import Analyse
 
 class ClauseType(str, Enum):
-    PRIVACY = "privacy"
-    SECURITY = "security"
-    LEGAL = "legal"
+    abusive = "abusive"
+    third_party = "third_party"
+    personal_data = "personal_data"
+    retention = "retention"
+    recourse = "recourse"
 
 class Clause(SQLModel, table=True):
     __tablename__ = "clauses"
