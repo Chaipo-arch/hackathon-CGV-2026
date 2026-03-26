@@ -4,6 +4,8 @@ from bs4 import BeautifulSoup
 
 def extract_domain(url):
     parsed_url = urllib.parse.urlparse(url)
+    print(f"URL analysée : {url}")
+    print(f"Netloc extrait : {parsed_url.netloc}")
     domain = parsed_url.netloc
     if domain.startswith("www."):
         domain = domain[4:]

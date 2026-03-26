@@ -20,8 +20,8 @@ router = APIRouter(
 async def analyze_cgv(request: AnalyseRequest):
     try:
         domain = extract_domain(request.site_url)
-        site_name = get_site_name(domain)
-        create_site(session=next(get_session()), url_policies=request.site_url, name=site_name, category_id=1)
+        domain_name = get_site_name(domain)
+        create_site(session=next(get_session()), url_policies=request.site_url, name=request.site_url, category_id=1)
 
         analysis_result = perform_analysis(request.cgv_text, request.site_url)
         # Appels CRUD
