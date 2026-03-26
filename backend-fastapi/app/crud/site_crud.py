@@ -8,6 +8,9 @@ def create_site(
     name: str,
     category_id: int
 ) -> Site:
+    existing_site = session.query(Site).filter(Site.url_policies == url_policies).first()
+    if existing_site:
+        return existing_site
     site = Site(url_policies=url_policies, name=name, category_id=category_id)
     session.add(site)
     session.commit()
