@@ -14,3 +14,6 @@ langchain-anthropic
 langchain-core
 
 pydantic
+
+beautifulsoup4
+requests
