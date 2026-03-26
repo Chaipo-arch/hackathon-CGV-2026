@@ -7,6 +7,7 @@ Cette partie se concentrera sur la description de la partie Backend du Projet. N
 ```
 backend-fastapi
 ├─── app # Projet Backend principal
+│    ├─── crud # Fonctions utilitaires pour les requêtes SQL et la persistance des données en base.
 │    ├─── models # Modèles ORM de la Base de données (Site, Analyse, Clause, etc.)
 │    ├─── routers # Contrôleurs et routes de l'API (ex: l'endpoint POST /analyze)
 │    └─── services # Logique métier (Scripts d'appels à l'IA et fonctions de sauvegarde en DB)
