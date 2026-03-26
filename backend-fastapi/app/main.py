@@ -65,7 +65,10 @@ from crud.category_crud import (
 app = FastAPI(
     title="ScanSafe API",
     description="Interface Backend pour l'analyse de CGV",
-    version="0.1.0"
+    version="0.1.0",
+    root_path="/api",
+    openapi_url="/openapi.json", 
+    docs_url="/docs",
 )
 
 # SETUP DES CORS (Essentiel pour ton extension Chrome)
