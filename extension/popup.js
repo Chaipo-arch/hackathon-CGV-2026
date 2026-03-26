@@ -71,30 +71,52 @@ async function fetchSiteDetail(siteId) {
   return res.json();
 }
 
-// ── ANALYSE PAR URL ─────────────────────────────────────────
-async function analyzeByUrl(url) {
+// // ── ANALYSE PAR URL ─────────────────────────────────────────
+// async function analyzeByUrl(url) {
+//   showState("detecting");
+
+//   try {
+//     const res = await fetch(`${API_BASE_URL}/analyze/url`, {
+//       method: "POST",
+//       headers: { "Content-Type": "application/json" },
+//       body: JSON.stringify({
+//         url,
+//         site_name: extractDomain(url),
+//       }),
+//     });
+
+//     if (!res.ok) {
+//       const err = await res.json();
+//       throw new Error(err?.error?.message || "Erreur lors de l'analyse");
+//     }
+
+//     const data = await res.json();
+//     renderAnalysis(data);
+
+//   } catch (err) {
+//     console.error("Erreur analyse URL :", err.message);
+//     showState("noCGV");
+//   }
+// }
+
+// ── ANALYSE PAR TEXTE (page courante scrapée) ───────────────
+async function analyzeByText(text, domain, cgvUrl){
   showState("detecting");
 
   try {
-    const res = await fetch(`${API_BASE_URL}/analyze/url`, {
+    const res = await fetch(`${API_BASE_URL}/analyze`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        url,
-        site_name: extractDomain(url),
-      }),
+      body: JSON.stringify({ cgv_text: text, site_url: domain, cgv_url: cgvUrl}),
     });
 
-    if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err?.error?.message || "Erreur lors de l'analyse");
-    }
+    if (!res.ok) throw new Error("Erreur lors de l'analyse");
 
     const data = await res.json();
     renderAnalysis(data);
 
   } catch (err) {
-    console.error("Erreur analyse URL :", err.message);
+    console.error("Erreur analyse texte :", err.message);
     showState("noCGV");
   }
 }
@@ -230,22 +252,53 @@ function setupToggle() {
 
 // ── BOUTONS ─────────────────────────────────────────────────
 function setupButtons() {
-  // Analyser la page courante
+  // Analyser la page courante (scrape → API)
   document.getElementById("btnAnalyze").addEventListener("click", async () => {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     const domain = extractDomain(tab?.url || "");
+    const urlCGV = tab?.url || "";
     updateSiteInfo(domain, tab?.url);
-    await loadAnalysisByDomain(domain);
+    showState("detecting");
+    alert("Analyse en cours... Cette opération peut prendre quelques secondes.\n\n CGV Guard est en cours d'analyse pour l'URL : " + urlCGV);
+
+
+
+    try {
+      const [result] = await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        func: () => {
+          const main = document.querySelector('main, article, [role="main"]') || document.body;
+          const clone = main.cloneNode(true);
+          clone.querySelectorAll('script, style, nav, header, footer, noscript, aside').forEach(el => el.remove());
+          let text = clone.textContent.replace(/\s+/g, ' ').trim();
+          console.log("Texte extrait de la page :", text.substring(0, 200) + "...");
+          return text;
+        },
+        
+
+      });
+
+      const text = result?.result;
+      if (!text || text.length < 50) throw new Error("Contenu insuffisant sur cette page");
+      alert("Contenu de la page récupéré avec succès. L'analyse peut maintenant commencer.");
+      await analyzeByText(text, domain, urlCGV);
+    } catch (err) {
+      
+      //await analyzeByUrl(url);
+      console.error("Erreur scraping :", err.message);
+      showState("noCGV");
+      alert("Impossible de récupérer le contenu de cette page. Essayez d'analyser via l'URL ou en téléchargeant un fichier CGV.");
+    }
   });
 
-  // Analyser une URL saisie manuellement
-  document.getElementById("btnUrlAnalyze").addEventListener("click", async () => {
-    const url = document.getElementById("urlInput").value.trim();
-    if (!url) return;
-    const domain = extractDomain(url);
-    updateSiteInfo(domain, url);
-    await analyzeByUrl(url);
-  });
+  // // Analyser une URL saisie manuellement
+  // document.getElementById("btnUrlAnalyze").addEventListener("click", async () => {
+  //   const url = document.getElementById("urlInput").value.trim();
+  //   if (!url) return;
+  //   const domain = extractDomain(url);
+  //   updateSiteInfo(domain, url);
+  //   await analyzeByUrl(url);
+  // });
 
   // Lien historique → ouvre le dashboard sur le bon site
   document.getElementById("linkHistory").addEventListener("click", async (e) => {
