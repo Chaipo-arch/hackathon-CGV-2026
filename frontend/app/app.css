@@ -918,4 +918,15 @@ select.input option {
     min-width: unset !important;
     position: static !important;
   }
+
+  .breakdown-summary {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .breakdown-summary .score-ring-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+
 }

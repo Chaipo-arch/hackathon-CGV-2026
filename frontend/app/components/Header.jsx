@@ -153,7 +153,7 @@ export default function Header() {
 
                     {/* ── Right side ── */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-                        <span style={{
+                        {/*<span style={{
                             fontSize: 10,
                             fontWeight: 700,
                             padding: '4px 9px',
@@ -165,8 +165,8 @@ export default function Header() {
                             textTransform: 'uppercase',
                             fontFamily: 'DM Mono, monospace',
                         }}>
-                            v1.0 BETA
-                        </span>
+                            v2.0 BETA
+                        </span>*/}
 
                         {/* Mobile hamburger */}
                         <button
