@@ -259,7 +259,7 @@ function setupButtons() {
     const urlCGV = tab?.url || "";
     updateSiteInfo(domain, tab?.url);
     showState("detecting");
-    alert("Analyse en cours... Cette opération peut prendre quelques secondes.\n\n CGV Guard est en cours d'analyse pour l'URL : " + urlCGV);
+    //alert("Analyse en cours... Cette opération peut prendre quelques secondes.\n\n CGV Guard est en cours d'analyse pour l'URL : " + urlCGV);
 
 
 
@@ -280,7 +280,7 @@ function setupButtons() {
 
       const text = result?.result;
       if (!text || text.length < 50) throw new Error("Contenu insuffisant sur cette page");
-      alert("Contenu de la page récupéré avec succès. L'analyse peut maintenant commencer.");
+      //alert("Contenu de la page récupéré avec succès. L'analyse peut maintenant commencer.");
       await analyzeByText(text, domain, urlCGV);
     } catch (err) {
       
