@@ -1,20 +1,28 @@
 import os
-from langchain_anthropic import ChatAnthropic
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import JsonOutputParser
-from dotenv import load_dotenv
-import re
 import json
-
-# Import de nos schémas
+import re
+from dotenv import load_dotenv
+from langchain_ollama import ChatOllama
+from langchain_core.prompts import ChatPromptTemplate
 from models.analyse_response import AnalyseResponse
 
 load_dotenv()
 
-llm = ChatAnthropic(
-    model="claude-sonnet-4-6", 
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://ollama:11434")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b-instruct")
+
+# Si ton modèle Pydantic est en v2, on peut envoyer le schéma à Ollama.
+# Sinon on retombe sur "json".
+try:
+    OLLAMA_FORMAT = AnalyseResponse.model_json_schema()
+except AttributeError:
+    OLLAMA_FORMAT = "json"
+
+llm = ChatOllama(
+    model=OLLAMA_MODEL,
+    base_url=OLLAMA_BASE_URL,
     temperature=0.1,
-    max_tokens=4096
+    format=OLLAMA_FORMAT,
 )
 
 SYSTEM_PROMPT = """
@@ -70,9 +78,10 @@ Rating:
 - `green` if score >= 75
 
 # OUTPUT FORMAT
-ALWAYS return valid JSON with this EXACT structure:
+Return ONLY a valid JSON object with this exact structure:
 {{
-  "site": "{site_name}",
+
+  "site": "site_name",
   "analyzed_at": "ISO8601_timestamp",
   "clauses": [
     {{
@@ -90,41 +99,29 @@ ALWAYS return valid JSON with this EXACT structure:
 - Minimum 3 clauses extracted
 - Output ALWAYS in French
 - If invalid or too short text: score=50, rating=orange, 1 explanatory clause
-- Return ONLY the JSON object.
-- DO NOT include any introductory or explanatory text.
-- DO NOT include conversational filler.
-- Your response must start with '{{' and end with '}}'.
+- Do not include markdown
+- Do not include any introductory or explanatory text
 """
-
-parser = JsonOutputParser(pydantic_object=AnalyseResponse)
 
 prompt_template = ChatPromptTemplate.from_messages([
     ("system", SYSTEM_PROMPT),
-    ("user", "TEXTE DES CGV À ANALYSER :\n\n{text}")
+    ("user", "SITE: {site_name}\n\nTEXTE DES CGV À ANALYSER :\n\n{text}")
 ])
 
 
+def _extract_json(content: str) -> dict:
+    match = re.search(r"\{.*\}", content, re.DOTALL)
+    if not match:
+        raise ValueError(f"Le LLM n'a pas renvoyé de JSON valide. Réponse : {content}")
+    return json.loads(match.group(0))
+
+
 def perform_analysis(text: str, site_name: str) -> AnalyseResponse:
-    """
-    Analyse le texte et retourne un objet AnalysisResponse validé.
-    """
-    # 1. Invocation du LLM
     chain = prompt_template | llm
     raw_output = chain.invoke({
         "site_name": site_name,
         "text": text
     })
-    
-    content = raw_output.content
-    
-    # 2. Extraction du JSON via Regex (ton "hack" de sécurité)
-    match = re.search(r'(\{.*\})', content, re.DOTALL)
-    if not match:
-        raise ValueError(f"Le LLM n'a pas renvoyé de JSON valide. Réponse : {content}")
-    
-    json_data = json.loads(match.group(1))
-    
-    # 3. VALIDATION ET CONVERSION
-    # Ici, on transforme le dictionnaire en objet AnalysisResponse.
-    # Si des champs manquent, Pydantic lèvera une erreur ici.
-    return AnalyseResponse(**json_data)
+
+    data = _extract_json(raw_output.content)
+    return AnalyseResponse(**data)
