@@ -12,9 +12,11 @@ function scoreToRating(score) {
 }
 
 const CATEGORIES = [
-  { key: 'privacy', label: 'Données personnelles', icon: '🔒' },
-  { key: 'security', label: 'Sécurité', icon: '🛡️' },
-  { key: 'legal', label: 'Clauses légales', icon: '⚖️' },
+  { key: 'abusive', label: 'Légale', icon: '⚖️' },
+  { key: 'personal_data', label: 'Vie privée & données', icon: '🔒' },
+  { key: 'third_party', label: 'Revente de données', icon: '⚖️' },
+  { key: 'retention', label: 'Rétention', icon: '🛡️' },
+  { key: 'recourse', label: 'Droit de rétractation', icon: '🛡️' },
 ]
 
 const SEV_CONFIG = {

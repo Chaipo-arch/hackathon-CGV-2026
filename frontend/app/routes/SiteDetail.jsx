@@ -39,9 +39,12 @@ const RATING_CONFIG = {
 }
 
 const CLAUSE_TYPE_FR = {
-  PRIVACY:  { label: 'Vie privée & données', icon: '🔒' },
-  SECURITY: { label: 'Sécurité',             icon: '🛡️' },
-  LEGAL:    { label: 'Clauses légales',       icon: '⚖️' },
+  abusive:  { label: 'Légale', icon: '⚖️' },
+  personal_data: { label: 'Vie privée & données', icon: '🔒' },
+  third_party:    { label: 'Revente de données', icon: '⚖️' },
+  retention: { label: 'Rétention', icon: '🛡️' },
+  recourse: { label: 'Droit de rétractation', icon: '🛡️' },
+
 }
 
 // ══════════════════════════════════════════════
